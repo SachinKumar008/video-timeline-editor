@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Premiere Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="navbar">
+      <h1>🎬 Mini-Premiere Pro</h1>
+      <div class="navbar-buttons">
+        <button id="addMediaBtn" class="btn" style="display:none;">+ Add Media</button>
+        <button id="exportBtn" class="btn btn-primary" style="display:none;">Export Video</button>
+      </div>
+    </nav>
+
+    <div id="uploadScreen" class="screen upload-screen active">
+      <div class="upload-zone" id="uploadZone">
+        <h2>📁 Upload Media Files</h2>
+        <p>Click or drag & drop video/audio files here</p>
+        <input type="file" id="mediaInput" multiple accept="video/*,audio/*" />
+      </div>
+    </div>
+
+    <div id="timelineScreen" class="screen timeline-screen">
+      <div class="sidebar">
+        <h2>Media Library</h2>
+        <div class="sidebar-library" id="sidebarLibrary"></div>
+      </div>
+      
+      <div class="main-area">
+        <div class="preview-section">
+          <canvas id="previewCanvas" class="preview-canvas" width="640" height="360"></canvas>
+          <div class="controls">
+            <button id="playBtn" class="btn">▶ Play</button>
+            <span class="time-display" id="timeDisplay">00:00.0 / 00:00.0</span>
+            <button id="splitBtn" class="btn" disabled>✂ Split Clip</button>
+          </div>
+        </div>
+        
+        <div class="timeline-container">
+          <div class="timeline-header">
+            <label>Zoom:</label>
+            <input type="range" id="zoomSlider" class="zoom-slider" min="10" max="100" value="50" />
+          </div>
+          <div class="tracks-wrapper" id="tracksWrapper">
+            <div class="tracks" id="tracks"></div>
+            <div class="scrubber" id="scrubber"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="instructions" id="instructions">
+    <button class="close-instructions" onclick="document.getElementById('instructions').style.display='none'">×</button>
+    <h3>Quick Guide:</h3>
+    <ul>
+      <li>Drag clips from library to tracks</li>
+      <li>Click clip to select (green border)</li>
+      <li>Drag green handles on edges to TRIM</li>
+      <li>Click timeline to move scrubber</li>
+      <li>Split: Select clip, position scrubber, click Split</li>
+    </ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
